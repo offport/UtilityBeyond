@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 10 88 44" role="img" aria-labelledby="t">
+<title id="t">Utility Beyond: mark</title>
+<defs><mask id="mb-ink" maskUnits="userSpaceOnUse" x="0" y="6" width="96" height="52">
+<polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/>
+<rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/>
+<rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/>
+<path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/>
+<g transform="translate(96 0) scale(-1 1)">
+<polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/>
+<rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/>
+<rect x="13.41" y="29.44" width="3.74" height="6.4" fill="#000"/>
+<rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/>
+<path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/>
+</g>
+<g transform="translate(48 32) scale(0.8) translate(-32 -32)">
+<path d="M37.82 10.27 A22.5 22.5 0 0 1 53.73 26.18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M53.73 37.82 A22.5 22.5 0 0 1 37.82 53.73" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M26.18 53.73 A22.5 22.5 0 0 1 10.27 37.82" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M10.27 26.18 A22.5 22.5 0 0 1 26.18 10.27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<circle cx="32" cy="32" r="11" fill="#fff"/>
+<circle cx="32" cy="32" r="6.5" fill="#000"/>
+</g>
+</mask></defs>
+<rect x="0" y="6" width="96" height="52" fill="#141416" mask="url(#mb-ink)"/>
+<rect x="13.41" y="29.44" width="3.74" height="6.4" fill="#f01818"/>
+<g transform="translate(48 32) scale(0.8) translate(-32 -32)">
+<circle cx="32" cy="32" r="3.2" fill="#f01818"/>
+</g>
+</svg>

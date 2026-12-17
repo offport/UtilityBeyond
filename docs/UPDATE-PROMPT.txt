@@ -1,0 +1,392 @@
+PROMPT: UPDATE EVERYTHING ON THE UTILITY BEYOND DRIVE
+=====================================================
+How to use: plug the drive into a Windows PC, open Claude Code (or another
+AI agent that can run PowerShell on that PC), and paste everything below the
+line. Written 2026-12-15.
+
+---------------------------------------------------------------------------
+
+I have a 1 TB Ventoy multiboot USB drive plugged in. The project is
+called Utility Beyond; use that name in every doc and in the boot menu. I want you to bring
+everything on it up to date: the Ventoy boot loader, every bootable ISO, and
+every portable tool. Then refresh the index page on the drive and give me a
+report. Take your time and be careful; this drive is my rescue kit, so a
+correct, verified result matters much more than speed.
+
+WHAT IS ON THE STICK
+--------------------
+The drive is GPT with four partitions:
+
+  1  "UB-BOOT"   150 GB exFAT  Ventoy data partition: images and README.md.
+  2  "VTOYEFI"   32 MB         Ventoy boot loader. Never touch it.
+  3  "UB-TOOLS"  40 GB exFAT   Tools, remote access tools, \Docs.
+  4  "UB-FILES"  the rest, exFAT  My general storage. Not part of this update.
+
+On the "UB-BOOT" volume:
+
+  \*.iso, \*.img     Bootable images, in the root. Ventoy lists them at boot.
+  \ventoy\ventoy.json   Friendly names shown in the Ventoy boot menu (menu_alias),
+                     one entry per image, matched by exact file name. Whenever
+                     an image is added, replaced or removed, update its entry
+                     (new file name, new version in the alias). Plain ASCII only.
+                     The same file holds the "theme" block that switches on the
+                     boot menu theme below; keep it when you edit the aliases.
+  \ventoy\theme\multiboot\   My boot menu theme (Utility Beyond logo and name, heading, colours and
+                     JetBrains Mono fonts matching the Field Guide). Never
+                     delete or replace it. See BOOT MENU THEME further down.
+
+On the "UB-TOOLS" volume:
+
+  \Tools\<Name>\     Portable tools, one folder per tool.
+  \RemoteAccess\<Name>\   Portable remote access tools.
+
+  \Docs\USB-Toolkit.html   Index page describing every bootable and tool.
+  \Docs\USB-Field-Guide.html  Interactive guide: a task finder whose results are
+                           clickable and open a rich detail card per tool/bootable
+                           (what it is, how to run, a step-by-step tutorial,
+                           tips, official source). Its data (ITEMS, TASKS and TUT
+                           arrays in the file) is separate
+                           from the index, so when tools change, update it too.
+  \Docs\UPDATE-PROMPT.txt  This file.
+
+On the "UB-BOOT" volume:
+
+  \README.md              The same index as plain Markdown.
+
+A master copy of every ISO is kept on the PC in  C:\UtilityBeyond\ISO .
+Scratch files (downloads in progress, scripts, logs) go in
+C:\UtilityBeyond\work , never loose on the drive.
+
+Do not trust the lists further down as the current state. Start by listing
+what is actually on the drive (ISOs with sizes, each tool folder with its
+main program and version) and work from that.
+
+FIND THE RIGHT DRIVE FIRST
+--------------------------
+The drive letters can change. Find the volumes whose labels are "UB-BOOT"
+and "UB-TOOLS" with Get-Volume and use those letters everywhere. Before
+every write or delete, check again that the target volume carries the
+expected label and sits on the external drive that carries both labels. If
+either volume is missing, or a label appears more than once, stop and ask
+me. I also own an older stick whose volume is labelled "Ventoy"; it is a
+different device and not part of this job.
+
+Never format, repartition, run "diskpart clean" on, or reinstall Ventoy
+from scratch on this drive: that wipes it. Never enable the drive's built-in hardware encryption. Updating the boot loader is fine and is described below.
+
+RULES THAT APPLY TO EVERYTHING
+------------------------------
+1. Official sources only. Download from the publisher's own site, its
+   official mirror list, or its official GitHub releases, over HTTPS. No
+   download portals, no third-party repacks.
+
+2. Verify before anything touches the drive.
+   - ISOs: compute the hash and compare it with the checksum the publisher
+     lists (SHA-256 where offered; SHA-512 or SHA-1 only when that is all
+     the publisher gives, and say so in the report). Read the checksum file
+     carefully: some list several files or several hash types.
+   - Tools: check the Authenticode signature with Get-AuthenticodeSignature.
+     "Valid" with the expected publisher is the goal. Reject anything with
+     status HashMismatch or NotTrusted. A few tools are unsigned by their
+     authors (7-Zip, Angry IP Scanner) or signed with a certificate Windows
+     does not chain (TestDisk); for those, compare against a published hash
+     if there is one and say in the report what you could and could not
+     check.
+   - If a file fails verification, delete the download, leave the old
+     version on the drive, and tell me.
+
+3. Replace only after the new one is verified. Download to the PC, verify,
+   copy to the drive, confirm the copied size matches, and only then remove
+   the old version. For ISOs, also put the new one in C:\UtilityBeyond\ISO and send
+   the old master copy to the Recycle Bin (not a permanent delete).
+
+4. Portable means it runs from the folder. Several publishers ship their
+   "portable" build as a self-extracting exe or only offer an installer. I do
+   not want installers sitting in tool folders. Unpack them (7-Zip opens
+   most) into a ready-to-run folder, confirm the main program is there, and
+   where practical run a harmless version check from the drive. Known cases:
+   Tor Browser, 7-Zip, PortableGit, Emsisoft Emergency Kit, Firefox, Chrome,
+   DDU. Tor Browser has a launcher file "Start Tor Browser.cmd" that uses a
+   relative path; keep it. Firefox, Chrome and Brave each have a launcher too
+   ("Start Firefox.cmd" and so on) that keeps the browser's profile in a
+   "profile" folder beside it; keep those launchers.
+
+5. Keep my settings. Some tool folders hold my data (KeePassXC, Notepad++,
+   mRemoteNG, VS Code "data" folder, PuTTY, MobaXterm, Tor Browser profile,
+   WinSCP.ini, and the "profile" folder beside Firefox, Chrome and Brave).
+   Before replacing a folder, look for configuration, profile or database
+   files and carry them over. If you are unsure whether a file is mine,
+   keep it and mention it.
+
+6. Antivirus-sensitive tools stay as sealed archives. Nmap, Hashcat and
+   John the Ripper are kept as the publisher's original zip or 7z, not
+   unpacked, so antivirus on the host PC leaves them alone. Update them by
+   swapping the archive. Do not unpack them and do not add antivirus
+   exclusions. If antivirus removes a download, tell me rather than working
+   around it.
+
+7. Do not run downloaded installers on this PC and do not install drivers.
+   Extracting is fine; installing is not.
+
+8. Mind the free space. Check free space on the target volume before each
+   copy and keep at least 2 GB free on each. If a newer ISO no longer fits, keep the old one
+   and tell me.
+
+9. Ask me before anything that is not a like-for-like update: removing an
+   item, switching an edition or flavour, moving to a new major version
+   that changes hardware requirements, or adding something new.
+
+STEP 1: VENTOY ITSELF
+---------------------
+Compare the version on the drive (\Tools\Ventoy, and the version shown by
+Ventoy2Disk.exe) with the latest release at
+https://github.com/ventoy/Ventoy/releases . If newer, download the Windows
+zip, check its SHA-256 against the release's sha256.txt, replace
+\Tools\Ventoy, and update the boot loader with the non-destructive update
+mode:
+    Ventoy2Disk.exe VTOYCLI /U /PhyDrive:<disk number>
+This needs administrator rights and must be the UPDATE switch (/U), never
+the install switch (/I), which erases the whole drive. Confirm the disk number
+with Get-Disk (it is the disk that carries the "UB-BOOT" volume) and show
+me the command before you run it.
+
+STEP 2: BOOTABLE ISOS
+---------------------
+For each ISO on the drive, find the latest stable release of the same
+edition, and update it if it is newer. Sources and things to know:
+
+  Windows 11 Enterprise Evaluation   Microsoft Evaluation Center.
+  Windows Server Evaluation          Microsoft Evaluation Center. Four 180-day
+                                     eval ISOs on the drive (Standard+Datacenter,
+                                     Server Core or Desktop Experience):
+                                     Windows_Server_2016/2019/2022/2025_eval_x64
+                                     .iso. Pages: microsoft.com/evalcenter/
+                                     download-windows-server-20NN . 2016 and 2019
+                                     are direct software-download.microsoft.com
+                                     links; 2022 and 2025 via a go.microsoft.com/
+                                     fwlink redirect. Force IPv4 when downloading
+                                     (this machine has no IPv6 route).
+  Windows 10 22H2                    Final release; no newer version exists.
+                                     Leave it unless the file is damaged.
+      Microsoft does not publish checksums beside these downloads. Confirm
+      the file came from a microsoft.com address and that the mounted image
+      looks genuine (volume label, setup.exe version, sources\install.wim).
+  Ubuntu Desktop and Live Server     releases.ubuntu.com, SHA256SUMS.
+                                     Take the newest release, not only LTS.
+  Kali Linux Live                    cdimage.kali.org. The live image is
+                                     often offered by torrent only; use the
+                                     official .torrent with aria2 and check
+                                     SHA256SUMS.
+  Parrot Security                    deb.parrot.sh/parrot/iso, signed-hashes.txt.
+  Tails                              tails.net (stable).
+  Qubes OS                           qubes-os.org downloads, .DIGESTS file.
+  CAINE                              caine-live.net, .sha256.txt beside the ISO.
+  Tsurugi Linux                      tsurugi-linux.org, signed_hashes.sha512.
+  Security Onion                     DOWNLOAD_AND_VERIFY_ISO.md in the
+                                     Security-Onion-Solutions GitHub repo.
+  Proxmox VE                         proxmox.com downloads.
+  TrueNAS                            truenas.com download page, .sha256.
+  OpenMediaVault                     openmediavault.org/download.html: the
+                                     "stable" amd64 ISO (hosted on SourceForge)
+                                     with its SHA-256 printed on that page.
+  OPNsense                           opnsense.org mirrors; the "dvd" image
+                                     comes as .iso.bz2: verify the .bz2,
+                                     then decompress to .iso.
+  Debian live (GNOME)                cdimage.debian.org current-live.
+  Fedora Workstation                 fedoraproject.org (releases.json has
+                                     links and SHA-256).
+  Linux Mint (Cinnamon)              linuxmint.com mirrors, sha256sum.txt.
+  SystemRescue                       system-rescue.org.
+  Hiren's BootCD PE                  hirensbootcd.org.
+  GParted Live                       gparted.org (hosted on SourceForge).
+  Clonezilla Live                    clonezilla.org (hosted on SourceForge).
+  Memtest86+                         memtest.org (zip containing the ISO;
+                                     give the ISO a name with its version).
+  ShredOS                            GitHub PartialVolume/shredos.x86_64. Take
+                                     the full x86-64 .iso, not "lite". A .sha1
+                                     file sits beside it; SHA-1 is all they
+                                     publish.
+  Rescuezilla                        GitHub rescuezilla/rescuezilla, SHA256SUM.
+                                     Keep the same Ubuntu base ("noble").
+  FreeDOS Live                       freedos.org, files on ibiblio.org:
+                                     FD14-LiveCD.zip holds FD14LIVE.iso, and
+                                     verify.txt lists SHA-256. Legacy BIOS only.
+  Kaspersky Rescue Disk              rescuedisk.s.kaspersky-labs.com/updatable/
+                                     2024/krd.iso, kept on the drive as
+                                     Kaspersky_Rescue_Disk_2024.iso. Kaspersky
+                                     rebuilds it daily with new databases, so it
+                                     always looks newer: refresh it only when it
+                                     is more than a few months old. No published
+                                     checksum; confirm the host name.
+  BlackArch Linux Slim               blackarch.org downloads (sha1sums). The
+                                     2023.05.01 Slim is still the newest; leave
+                                     it unless a newer Slim appears.
+      ESET SysRescue Live was discontinued in 2023 and can no longer be
+      downloaded; Kaspersky Rescue Disk is the bootable antivirus here instead.
+
+  Kon-Boot (Kon-Boot_2in1_3.9.img)   NOT a free download. Kon-Boot is a
+      commercial tool; the image on the drive was built from a purchased
+      installer. Do not try to "update" it from the internet: a newer version
+      means a new purchase once the free-update window has ended. Leave it as
+      it is unless I give you a newer installer. To rebuild the image from an
+      installer: reproduce what its USB_INSTALL_DIFF.vbs does - a single
+      active FAT32 partition on an MBR disk holding the whole \EFI folder plus
+      grldr, menu.lst and the konboot*.img files from USBFILES, with a
+      grub4dos boot record written into the MBR by the bundled grubinst.exe
+      (grubinst works on an image file directly). It needs Secure Boot OFF and
+      boots best in legacy/older-UEFI mode. The build scripts are in
+      scripts\konboot of the project repository.
+
+If an ISO on the drive is not in this list, work out what it is, find its
+official source, and treat it the same way.
+
+STEP 3: PORTABLE TOOLS (\Tools)
+-------------------------------
+For each folder, find the installed version (file version of the main exe,
+or a version file), compare with the latest stable release, and update if
+newer. Always pick the portable or zip build, 64-bit.
+
+  7-Zip                 7-zip.org (unpack the installer exe)
+  Angry IP Scanner      GitHub angryip/ipscan (the standalone "-win" exe)
+  BleachBit             bleachbit.org (portable zip)
+  CPU-Z, HWMonitor      cpuid.com (zip builds)
+  CyberChef             GitHub gchq/CyberChef (zip)
+  DB Browser for SQLite sqlitebrowser.org (portable zip)
+  draw.io Desktop       GitHub jgraph/drawio-desktop (the windows .zip, unpacked;
+                        the release lists a SHA-256 digest: check it)
+  Emsisoft Emergency Kit emsisoft.com (unpack; its signatures update online)
+  Everything            voidtools.com (portable zip)
+  Git                   git-scm.com / GitHub git-for-windows (PortableGit, unpack)
+  Gpg4win               gpg4win.org (installer only; no portable build)
+  Hashcat               hashcat.net (keep as archive)
+  John the Ripper       openwall.com/john (jumbo, keep as archive)
+  KeePassXC             keepassxc.org (portable zip)
+  mRemoteNG             mremoteng.org (zip)
+  Nmap                  nmap.org (keep as archive)
+  Notepad++             notepad-plus-plus.org (portable zip)
+  O&O ShutUp10++        oo-software.com (single exe)
+  PuTTY                 chiark.greenend.org.uk/~sgtatham/putty (zip)
+  Python                python.org (Windows embeddable package). This copy has
+                        pip and packages added: python3XX._pth lists
+                        Lib\site-packages and has "import site" switched on, and
+                        pip came from bootstrap.pypa.io/get-pip.py. For patch
+                        releases, replace the Python files and keep Lib\ and the
+                        ._pth edit. For a new minor version (3.14 to 3.15),
+                        save "python -m pip freeze", rebuild, and reinstall the
+                        list. Otherwise update packages with
+                        python -m pip install --upgrade <name>. Always call pip
+                        as "python -m pip": the exe launchers in Scripts\ carry
+                        a fixed drive letter.
+  Rufus                 rufus.ie (the portable "p" exe)
+  SumatraPDF            sumatrapdfreader.org (portable exe, not "-install")
+  Sysinternals Suite    download.sysinternals.com/files/SysinternalsSuite.zip
+  System Informer       systeminformer.io (portable zip)
+  TestDisk & PhotoRec   cgsecurity.org
+  Tor Browser           torproject.org (unpack, keep the launcher)
+  TreeSize Free         jam-software.com (portable zip)
+  VeraCrypt             veracrypt.fr (the Portable exe only unpacks through
+                        its own window; tell me if I need to run it by hand)
+  VS Code               code.visualstudio.com (zip build; keep the "data" folder)
+  WinDirStat            windirstat.net
+  Wireshark             wireshark.org (installer only; live capture needs
+                        the Npcap driver on the host PC)
+  WizTree               diskanalyzer.com (portable zip)
+  WinSCP                winscp.net (Portable zip, hosted on SourceForge). Keep
+                        WinSCP.ini: it holds my saved sites.
+  CrystalDiskInfo       crystalmark.info (zip, hosted on SourceForge; the
+                        standard edition, not Shizuku, Aoi or Ads)
+  Display Driver Uninstaller (folder DDU)  wagnardsoft.com. The file is at
+                        download.wagnardsoft.com/DDU/DDU%20v<version>.exe, a
+                        7-Zip self-extractor signed by Wagnardsoft: unpack it.
+  Firefox               ftp.mozilla.org/pub/firefox/releases/<version>/win64/
+                        en-US (SHA256SUMS in the release folder). Unpack the
+                        setup exe with 7-Zip and keep only "core". Keep
+                        "Start Firefox.cmd" and core\distribution\policies.json
+                        (it switches automatic updates off).
+  Google Chrome (folder Chrome)  dl.google.com/chrome/install/
+                        ChromeStandaloneSetup64.exe, signed Google LLC. Unpack
+                        with 7-Zip three levels down (updater.7z, then
+                        *_chrome_installer.exe, then chrome.7z) to get
+                        Chrome-bin. Keep "Start Chrome.cmd".
+  Brave                 GitHub brave/brave-browser releases, the stable
+                        "Release" build: brave-v<version>-win32-x64.zip with a
+                        .sha256 beside it. Keep "Start Brave.cmd".
+  Ventoy                see Step 1
+
+Wanted but missing, add it if you can get it: ExifTool (exiftool.org,
+Windows zip).
+
+STEP 4: REMOTE ACCESS TOOLS (\RemoteAccess)
+-------------------------------------------
+  RustDesk              GitHub rustdesk/rustdesk (x86_64 exe; the release
+                        lists a SHA-256 digest: check it)
+  MobaXterm Portable    mobaxterm.mobatek.net (portable zip; keep MobaXterm.ini)
+  AnyDesk               download.anydesk.com/AnyDesk.exe
+  TeamViewer QuickSupport  download.teamviewer.com
+  DWService agent       dwservice.net
+
+\RemoteAccess\Remote-Access-Guide.html compares these tools. If a version,
+file name, licence term or feature in it has changed, correct it there too.
+
+BOOT MENU THEME
+---------------
+The Ventoy menu uses my own theme, in UB-BOOT:\ventoy\theme\multiboot
+(theme.txt, small PNG pieces and three JetBrains Mono .pf2 fonts). The folder
+keeps its old name "multiboot"; the menu itself shows the project name,
+Utility Beyond, in brand.png beside the logo. The "theme"
+block in \ventoy\ventoy.json switches it on. It is not part of any download:
+never replace or delete it, and keep the "theme" block intact when you edit
+the aliases. Updating the Ventoy boot loader (Step 1) does not touch it.
+After a Ventoy update, ask me to do one test boot. If the menu comes up as
+plain text or with the stock Ventoy look, the theme failed to load: tell me
+rather than removing it. The build scripts (font generator, artwork, and a
+VirtualBox test loop that uses a throwaway virtual disk) are in
+C:\UtilityBeyond\work\theme. Note for whoever edits theme.txt: GRUB
+in Ventoy 1.1.19 calls the scrollbar position property "scrollbar_slice".
+
+KNOWN OBSTACLES
+---------------
+- SourceForge often answers scripted downloads with an HTML page instead of
+  the file. Check that what you downloaded is the right size and type. If it
+  is HTML, try the project's own mirror list, and if that fails, list the
+  item for me to download by hand in a browser. Do not look for the file on
+  unofficial sites. aria2c with its default User-Agent usually gets the real
+  file from downloads.sourceforge.net/project/<name>/<path>.
+- Some sites refuse requests without a browser User-Agent header.
+- Windows PowerShell 5.1 needs TLS 1.2 switched on explicitly:
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+- Long downloads: run them from a script in the background that writes a
+  log, so one failure does not stop the rest.
+- The drive is exFAT, so files over 4 GB are fine.
+
+STEP 5: REFRESH THE INDEX PAGE
+------------------------------
+\Docs\USB-Toolkit.html builds its tables from data arrays near the bottom of the
+file (META, BOOT, TOOLS and REMOTE). Update names,
+versions, sizes, the "installer" and "archive" badges, and the generated date.
+Do not put the drive's used, free or total space in any doc: I removed those
+figures on purpose. Add a row for anything new, with a one-line
+description and a best-use example in the same style as the existing rows.
+Keep the design as it is. Check the script still parses (node --check on the
+extracted script, if Node is available).
+
+\README.md in the root carries the same information as plain Markdown.
+Rewrite it from the updated page so the two always agree. There is no PDF
+copy and no USB-Task-Finder.html; I removed both on purpose, so do not
+recreate them.
+
+STEP 6: REPORT
+--------------
+Finish with a short report:
+  - a table of every item: old version, new version, and one of
+    updated / already current / skipped / failed
+  - how each updated item was verified (which checksum, or which signer)
+  - anything you could not verify fully, and why
+  - anything I need to do by hand
+  - free space before and after
+Say plainly if something failed. Do not report an item as updated unless the
+new file is on the drive and verified.
+
+Finally, update the date on the first line of this file's instructions
+("Written ...") and correct any source in this file that has moved, so the
+prompt stays accurate for next time.

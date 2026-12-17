@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Access — Which Tool, When</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%224.5%204.5%2055%2055%22%20role%3D%22img%22%20aria-labelledby%3D%22t%22%3E%3Cstyle%3Esvg%7Bcolor%3A%230a0a0b%7D%40media%20(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23eceae6%7D%7D%3C%2Fstyle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%2210%22%3E%3Cpath%20d%3D%22M37.69%2010.75%20A22%2022%200%200%201%2053.25%2026.31%22%2F%3E%3Cpath%20d%3D%22M53.25%2037.69%20A22%2022%200%200%201%2037.69%2053.25%22%2F%3E%3Cpath%20d%3D%22M26.31%2053.25%20A22%2022%200%200%201%2010.75%2037.69%22%2F%3E%3Cpath%20d%3D%22M10.75%2026.31%20A22%2022%200%200%201%2026.31%2010.75%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M21%2032a11%2011%200%201%200%2022%200a11%2011%200%201%200-22%200zM25.2%2032a6.8%206.8%200%201%200%2013.6%200a6.8%206.8%200%201%200-13.6%200z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224.2%22%20fill%3D%22%23f01818%22%2F%3E%3C%2Fsvg%3E">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Neon Mono — The Architect of Chaos house theme */
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#101012;--ink:#eceae6;--dim:#8f8c87;--line:#3b3936;--red:#f01818;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--glow-r:0 0 12px rgba(240,24,24,.6);
+  --tint:rgba(255,255,255,.06);--soft:rgba(255,255,255,.45);--gut:max(16px,env(safe-area-inset-left,0px))}
+:root[data-mode="light"]{color-scheme:light;--bg:#f2f0eb;--panel:#e8e5de;--ink:#151517;--dim:#66635e;--line:#cbc7bf;
+  --red:#d01212;--glow-r:0 0 10px rgba(208,18,18,.28);--tint:rgba(0,0,0,.04);--soft:rgba(0,0,0,.25)}
+:root[data-mode="light"] body::before{filter:invert(1);opacity:.1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.7;font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+::selection{background:var(--red);color:var(--bg)}
+:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+main{max-width:1180px;margin:0 auto;padding:16px var(--gut) 80px;display:flex;flex-direction:column;gap:40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.brand .bm{height:30px;flex:none}.brand .bm svg{height:30px;width:auto;display:block}
+.mode{display:flex;gap:8px;align-items:center;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);background:var(--bg);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.mode i{width:30px;height:14px;border:1px solid var(--dim);position:relative}
+.mode i::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;background:var(--red);box-shadow:0 0 8px var(--red);transition:left .15s}
+:root[data-mode="light"] .mode i::after{left:18px}
+.frame{padding:26px 20px;background:
+  linear-gradient(var(--dim),var(--dim)) top left/22px 1px no-repeat,linear-gradient(var(--dim),var(--dim)) top left/1px 22px no-repeat,
+  linear-gradient(var(--dim),var(--dim)) top right/22px 1px no-repeat,linear-gradient(var(--dim),var(--dim)) top right/1px 22px no-repeat,
+  linear-gradient(var(--dim),var(--dim)) bottom left/22px 1px no-repeat,linear-gradient(var(--dim),var(--dim)) bottom left/1px 22px no-repeat,
+  linear-gradient(var(--dim),var(--dim)) bottom right/22px 1px no-repeat,linear-gradient(var(--dim),var(--dim)) bottom right/1px 22px no-repeat}
+h1{font-size:clamp(24px,5.6vw,36px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red);text-shadow:var(--glow-r)}
+.deck{color:var(--dim);max-width:74ch;margin-top:14px}
+.deck b{color:var(--ink);font-weight:400}
+section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;background:var(--red);box-shadow:var(--glow-r);flex:none}
+h2{font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.sec-p{color:var(--dim);max-width:78ch;font-size:13px}
+.tbl{border:1px solid var(--line);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--line);background:var(--panel);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+td:first-child{font-weight:500;white-space:nowrap}
+.y{color:var(--ink)}.y::before{content:"■ ";color:var(--red)}
+.n{color:var(--dim)}.n::before{content:"□ "}
+.p{color:var(--dim)}.p::before{content:"◧ ";color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--dim)}
+.card h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.card h3::before{content:"";width:8px;height:8px;background:var(--ink);box-shadow:0 0 6px var(--soft);flex:none}
+.card .path{font-size:11px;color:var(--dim);letter-spacing:.04em;overflow-wrap:anywhere}
+.card .what{color:color-mix(in srgb,var(--ink) 80%,var(--dim));font-size:13px}
+.card h4{margin:0;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.card li{position:relative;padding-left:16px;color:color-mix(in srgb,var(--ink) 76%,var(--dim))}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--dim)}
+.card .use{border-top:1px dotted var(--line);padding-top:12px;font-size:12.5px}
+.card .use b{display:block;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.card .avoid b{color:var(--dim)}
+code{font-family:inherit;font-size:.92em;color:var(--ink);border:1px solid var(--line);padding:0 5px;white-space:nowrap}
+.note{border-left:2px solid var(--red);box-shadow:-8px 0 14px -10px var(--red);padding:6px 0 6px 18px;max-width:82ch;font-size:13px;
+  display:flex;flex-direction:column;gap:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:11.5px;color:var(--dim)}
+footer{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;border-top:1px solid var(--line);padding-top:22px}
+</style>
+<style id="mbIntroCss">
+#mbIntro{position:fixed;inset:0;z-index:99999;background:var(--bg,#0a0a0b);display:grid;place-items:center;cursor:pointer;animation:mbOut .45s ease-in 1.75s forwards}
+#mbIntro .i-wrap{width:min(430px,74vw);display:flex;flex-direction:column;align-items:center;gap:22px}
+#mbIntro svg{width:100%;height:auto;overflow:visible;display:block}
+#mbIntro .i-ink{fill:var(--ink,#eceae6)}
+#mbIntro .i-cut{fill:var(--bg,#0a0a0b)}
+#mbIntro .i-strap{fill:var(--ink,#eceae6);opacity:.55}
+#mbIntro .i-tick{fill:none;stroke:var(--bg,#0a0a0b);stroke-width:1.4;stroke-linecap:square}
+#mbIntro .i-l{animation:mbL .78s cubic-bezier(.5,0,.25,1) both}
+#mbIntro .i-r{animation:mbR .78s cubic-bezier(.5,0,.25,1) both}
+#mbIntro .i-ring{fill:none;stroke:var(--ink,#eceae6);stroke-width:9;transform-box:fill-box;transform-origin:center;animation:mbRing 1.02s cubic-bezier(.4,0,.2,1) both}
+#mbIntro .i-core{animation:mbFade .4s ease-out .1s both}
+#mbIntro .i-hub{fill:var(--red,#f01818);transform-box:fill-box;transform-origin:center;animation:mbHub .6s ease-out 1.02s both}
+#mbIntro .i-led{fill:var(--red,#f01818);animation:mbLed .35s steps(1,end) 1.12s both}
+#mbIntro .i-cap{font:500 11px/1 var(--mono,"JetBrains Mono",ui-monospace,Consolas,monospace);letter-spacing:.28em;text-transform:uppercase;color:var(--dim,#8f8c87);display:flex;align-items:center;gap:10px;animation:mbFade .3s ease-out 1.12s both}
+#mbIntro .i-cap b{width:7px;height:7px;background:var(--red,#f01818);box-shadow:0 0 8px var(--red,#f01818)}
+@keyframes mbL{0%{transform:translateX(-46px);opacity:0}25%{opacity:1}80%{transform:translateX(1.6px)}100%{transform:translateX(0)}}
+@keyframes mbR{0%{transform:translateX(46px);opacity:0}25%{opacity:1}80%{transform:translateX(-1.6px)}100%{transform:translateX(0)}}
+@keyframes mbRing{0%{transform:rotate(-135deg) scale(1.18);opacity:0}25%{opacity:1}52%{transform:rotate(-90deg) scale(1)}60%{transform:rotate(-90deg) scale(1)}88%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@keyframes mbHub{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1.9);filter:drop-shadow(0 0 5px var(--red,#f01818))}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 1.5px var(--red,#f01818))}}
+@keyframes mbLed{0%{opacity:0}30%{opacity:1}55%{opacity:.25}100%{opacity:1}}
+@keyframes mbFade{from{opacity:0}to{opacity:1}}
+@keyframes mbOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion: reduce){#mbIntro{display:none}}
+@media print{#mbIntro{display:none}}
+</style>
+</head>
+<body>
+<div id="mbIntro" aria-hidden="true"><div class="i-wrap"><svg viewBox="-34 6 164 52" xmlns="http://www.w3.org/2000/svg"><g class="i-l"><polygon class="i-ink" points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26"/><rect class="i-cut" x="3.9" y="22.4" width="5.44" height="2.56"/><rect class="i-cut" x="3.9" y="27.84" width="5.44" height="2.56"/><rect class="i-cut" x="3.9" y="33.28" width="5.44" height="2.56"/><rect class="i-strap" x="20.4" y="28.5" width="11.76" height="7"/><path class="i-tick" d="M26.78 30 V34"/><rect class="i-led" x="13.41" y="29.44" width="3.74" height="6.4"/></g><g class="i-r"><g transform="translate(96 0) scale(-1 1)"><polygon class="i-ink" points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26"/><rect class="i-cut" x="3.9" y="22.4" width="5.44" height="2.56"/><rect class="i-cut" x="3.9" y="27.84" width="5.44" height="2.56"/><rect class="i-cut" x="3.9" y="33.28" width="5.44" height="2.56"/><rect class="i-strap" x="20.4" y="28.5" width="11.76" height="7"/><path class="i-tick" d="M26.78 30 V34"/><rect class="i-cut" x="13.41" y="29.44" width="3.74" height="6.4"/></g></g><g transform="translate(48 32) scale(0.8) translate(-32 -32)"><g class="i-ring"><path d="M37.82 10.27 A22.5 22.5 0 0 1 53.73 26.18"/><path d="M53.73 37.82 A22.5 22.5 0 0 1 37.82 53.73"/><path d="M26.18 53.73 A22.5 22.5 0 0 1 10.27 37.82"/><path d="M10.27 26.18 A22.5 22.5 0 0 1 26.18 10.27"/></g><g class="i-core"><circle class="i-ink" cx="32" cy="32" r="11"/><circle class="i-cut" cx="32" cy="32" r="6.5"/></g><circle class="i-hub" cx="32" cy="32" r="3.2"/></g></svg><div class="i-cap"><b></b>Kit locked</div></div></div><script>(function(){var el=document.getElementById("mbIntro");if(!el)return;var k="mb-intro:"+location.pathname,force=/[?&]intro\b/.test(location.search),skip=false;try{skip=!force&&(sessionStorage.getItem(k)==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches);sessionStorage.setItem(k,"1")}catch(e){}function done(){if(el.parentNode)el.parentNode.removeChild(el)}if(skip){done();return}el.addEventListener("animationend",function(e){if(e.target===el)done()});el.addEventListener("click",done);document.addEventListener("keydown",function h(){done();document.removeEventListener("keydown",h)});setTimeout(done,3200)})();</script>
+<main>
+
+  <div class="top">
+    <span class="brand"><span class="bm"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4 10 88 44" role="img" aria-labelledby="t"><defs><mask id="mbBrandR" maskUnits="userSpaceOnUse" x="0" y="6" width="96" height="52"><polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/><rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/><rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/><rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/><rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/><path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/><g transform="translate(96 0) scale(-1 1)"><polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/><rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/><rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/><rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/><rect x="13.41" y="29.44" width="3.74" height="6.4" fill="#000"/><rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/><path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/></g><g transform="translate(48 32) scale(0.8) translate(-32 -32)"><path d="M37.82 10.27 A22.5 22.5 0 0 1 53.73 26.18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/><path d="M53.73 37.82 A22.5 22.5 0 0 1 37.82 53.73" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/><path d="M26.18 53.73 A22.5 22.5 0 0 1 10.27 37.82" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/><path d="M10.27 26.18 A22.5 22.5 0 0 1 26.18 10.27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/><circle cx="32" cy="32" r="11" fill="#fff"/><circle cx="32" cy="32" r="6.5" fill="#000"/></g></mask></defs><rect x="0" y="6" width="96" height="52" fill="currentColor" mask="url(#mbBrandR)"/><rect x="13.41" y="29.44" width="3.74" height="6.4" fill="var(--red)"/><g transform="translate(48 32) scale(0.8) translate(-32 -32)"><circle cx="32" cy="32" r="3.2" fill="var(--red)"/></g></svg></span><span>Utility Beyond · Remote access</span></span>
+    <button class="mode" id="mode" type="button" aria-label="Toggle light or dark"><span>Dark</span><i></i><span>Light</span></button>
+  </div>
+
+  <div class="frame">
+    <h1>Which <em>remote</em> tool, when</h1>
+    <p class="deck">Five tools sit in this folder and they solve two different problems. <b>RustDesk, AnyDesk, TeamViewer and DWService</b> reach a PC anywhere on the internet through a broker, with nothing to configure on the router. <b>MobaXterm</b> is a client for servers that already listen (SSH, RDP, VNC) and that you can reach directly, over a LAN or a VPN.</p>
+  </div>
+
+  <section>
+    <p class="tag">Start here</p>
+    <h2>Pick by situation</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Situation</th><th>Use</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Helping a relative or friend, one‑off</td><td>RustDesk</td><td>They run one exe and read you an ID and a one‑time password. No account, no licence question.</td></tr>
+        <tr><td>They already have AnyDesk or TeamViewer</td><td>That one</td><td>Fastest is whatever is already on their PC. Both are free for personal use.</td></tr>
+        <tr><td>You only have a web browser on your side</td><td>DWService</td><td>The other PC runs the agent; you control it from dwservice.net on a phone, tablet or locked‑down PC.</td></tr>
+        <tr><td>Your own PCs, reachable any time</td><td>RustDesk, installed</td><td>Install it on the far PC with a permanent password. Add your own relay server if you want no third party in the path.</td></tr>
+        <tr><td>Linux servers, switches, routers</td><td>MobaXterm</td><td>SSH terminal with a file browser beside it, saved sessions, serial console, tunnels.</td></tr>
+        <tr><td>Windows PCs on the same LAN or VPN</td><td>MobaXterm (RDP)</td><td>Built‑in Remote Desktop is faster and sharper than any broker tool when you can reach the PC directly.</td></tr>
+        <tr><td>Work or paid support</td><td>RustDesk or MobaXterm</td><td>AnyDesk and TeamViewer need a paid licence for commercial use and may cut off sessions they judge commercial.</td></tr>
+        <tr><td>Remote PC needs a command line fix, not a screen</td><td>DWService or MobaXterm</td><td>DWService gives a shell and file manager in the browser; MobaXterm does it over SSH.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="tag">Side by side</p>
+    <h2>Features</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Feature</th><th>RustDesk</th><th>AnyDesk</th><th>TeamViewer QS</th><th>DWService</th><th>MobaXterm</th></tr></thead>
+      <tbody>
+        <tr><td>Kind</td><td>Remote desktop</td><td>Remote desktop</td><td>Receive‑only support module</td><td>Browser‑controlled agent</td><td>SSH / RDP / VNC client</td></tr>
+        <tr><td>Works through home routers, no setup</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No, needs a direct route or VPN</td></tr>
+        <tr><td>Runs without installing</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes, choose Run</td><td class="y">Yes</td></tr>
+        <tr><td>What the far side needs</td><td>RustDesk running</td><td>AnyDesk running</td><td>This module running</td><td>The agent running</td><td>An SSH, RDP or VNC server</td></tr>
+        <tr><td>What your side needs</td><td>RustDesk</td><td>AnyDesk</td><td>Full TeamViewer client</td><td>Any web browser</td><td>MobaXterm</td></tr>
+        <tr><td>Unattended access</td><td class="p">When installed</td><td class="p">When installed</td><td class="n">No</td><td class="p">When installed</td><td class="y">Yes, the server is always on</td></tr>
+        <tr><td>File transfer</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes, file manager</td><td class="y">Yes, SFTP browser</td></tr>
+        <tr><td>Remote shell without the screen</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><td>Open source</td><td class="y">Yes</td><td class="n">No</td><td class="n">No</td><td class="p">Agent only</td><td class="n">No</td></tr>
+        <tr><td>Host your own server</td><td class="y">Yes</td><td class="n">No (paid on‑premises only)</td><td class="n">No</td><td class="n">No</td><td class="y">Nothing in between to host</td></tr>
+        <tr><td>Account needed</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="p">Yes, on your side</td><td class="n">No</td></tr>
+        <tr><td>Free for</td><td>Everything</td><td>Personal use</td><td>Personal use</td><td>Everything, with a speed cap</td><td>Home edition, with session limits</td></tr>
+        <tr><td>Other platforms</td><td>macOS, Linux, Android, iOS</td><td>macOS, Linux, Android, iOS</td><td>macOS, Android, iOS</td><td>macOS, Linux agents</td><td>Windows only</td></tr>
+      </tbody>
+    </table></div>
+    <p class="legend"><span class="y">yes</span><span class="p">partly or with a condition</span><span class="n">no</span></p>
+  </section>
+
+  <section>
+    <p class="tag">One by one</p>
+    <h2>The tools</h2>
+    <div class="cards">
+
+      <div class="card">
+        <h3>RustDesk</h3>
+        <p class="path">RustDesk\rustdesk-1.5.5-x86_64.exe</p>
+        <p class="what">Open‑source remote desktop. Both sides run the same program; one side shares its ID and password.</p>
+        <h4>Features</h4>
+        <ul>
+          <li>Screen control, clipboard, file transfer, TCP tunnelling</li>
+          <li>End‑to‑end encrypted sessions</li>
+          <li>Uses RustDesk's public servers by default, or your own</li>
+          <li>Permanent password and start‑with‑Windows once installed</li>
+        </ul>
+        <p class="use"><b>Recommended when</b>You want one tool for both helping others and reaching your own machines, with no licence limits. The default choice.</p>
+        <p class="use avoid"><b>Less suited when</b>The public servers are busy and the session feels slow; the fix is your own relay server. The run‑only exe cannot click through administrator prompts on the far PC until it is installed there.</p>
+      </div>
+
+      <div class="card">
+        <h3>AnyDesk</h3>
+        <p class="path">AnyDesk\AnyDesk.exe</p>
+        <p class="what">Commercial remote desktop in one small exe. Known for a responsive picture on slow links.</p>
+        <h4>Features</h4>
+        <ul>
+          <li>Screen control, clipboard, file transfer, session recording</li>
+          <li>Numeric address the other person reads out</li>
+          <li>Unattended access with a password once installed</li>
+          <li>Encrypted in transit through AnyDesk's network</li>
+        </ul>
+        <p class="use"><b>Recommended when</b>The other person is non‑technical or already has it, and the help is personal.</p>
+        <p class="use avoid"><b>Less suited when</b>The use is for work: that needs a paid licence, and free sessions that look commercial can be limited.</p>
+      </div>
+
+      <div class="card">
+        <h3>TeamViewer QuickSupport</h3>
+        <p class="path">TeamViewerQS\TeamViewerQS_x64.exe</p>
+        <p class="what">A small module that only receives a session. It shows an ID and password and closes when the session ends.</p>
+        <h4>Features</h4>
+        <ul>
+          <li>Nothing installed, nothing left running afterwards</li>
+          <li>Screen control, file transfer, chat</li>
+          <li>The helper needs the full TeamViewer program on their own PC</li>
+        </ul>
+        <p class="use"><b>Recommended when</b>You are the one being helped, or the helper already uses TeamViewer. Give this exe to the person who needs help.</p>
+        <p class="use avoid"><b>Less suited when</b>You want to control from this stick: the full client is not on it. Personal use only, as with AnyDesk.</p>
+      </div>
+
+      <div class="card">
+        <h3>DWService agent</h3>
+        <p class="path">DWService\dwagent.exe</p>
+        <p class="what">An agent for the far PC. You control it from the DWService website in any browser.</p>
+        <h4>Features</h4>
+        <ul>
+          <li>At launch choose Run for a one‑off session, or Install</li>
+          <li>Screen, file manager, command shell, resource monitor, log viewer</li>
+          <li>Nothing to install on the controlling side</li>
+          <li>Free tier has a bandwidth cap</li>
+        </ul>
+        <p class="use"><b>Recommended when</b>Your side is a phone, a tablet or a PC where you cannot run programs, or the job is files and a shell rather than a screen.</p>
+        <p class="use avoid"><b>Less suited when</b>You need a smooth picture for long screen work; the free speed cap shows.</p>
+      </div>
+
+      <div class="card">
+        <h3>MobaXterm Portable</h3>
+        <p class="path">MobaXterm\MobaXterm_Personal_26.7.exe</p>
+        <p class="what">A tabbed terminal and remote client for Windows. It connects to servers; it does not make a PC reachable.</p>
+        <h4>Features</h4>
+        <ul>
+          <li>SSH, Telnet, RDP, VNC, serial, SFTP and FTP sessions</li>
+          <li>File browser that follows the SSH session's folder</li>
+          <li>Built‑in X server, so Linux graphical programs open on Windows</li>
+          <li>SSH tunnels, saved sessions, Unix commands on Windows</li>
+          <li>Home edition limits: 12 saved sessions, 2 tunnels</li>
+        </ul>
+        <p class="use"><b>Recommended when</b>You administer Linux boxes, network gear or Windows machines on a LAN or over a VPN such as Tailscale.</p>
+        <p class="use avoid"><b>Less suited when</b>The far PC sits behind someone else's router with no VPN. Use one of the other four.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Also on this stick</p>
+    <h2>In the Tools folder</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Tool</th><th>What it adds</th></tr></thead>
+      <tbody>
+        <tr><td>PuTTY</td><td>Plain SSH and serial terminal, plus <code>pscp</code> and <code>psftp</code> for scripted file copies.</td></tr>
+        <tr><td>mRemoteNG</td><td>Many RDP, SSH and VNC connections organised in folders, with no session limit.</td></tr>
+        <tr><td>RDCMan (in Sysinternals)</td><td>Microsoft's manager for groups of Remote Desktop servers.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <p class="tag">Before you connect</p>
+    <h2>Safety</h2>
+    <div class="note">
+      <p>Connect only to machines you own or have been asked to help with, and only while the owner knows you are connected.</p>
+      <p>Never give an ID and password to someone who called you. Fake "support" callers use exactly these tools.</p>
+      <p>Close the program on the far PC when a one‑off session ends. Set a permanent password only on your own machines, and make it long.</p>
+      <p>The four broker tools route through their makers' servers unless you host RustDesk's yourself. For anything sensitive, prefer a direct connection over a VPN.</p>
+    </div>
+  </section>
+
+  <footer>Utility Beyond · Remote access guide · 2026‑12‑14</footer>
+</main>
+<script>
+document.getElementById('mode').addEventListener('click',function(){
+  var r=document.documentElement; r.dataset.mode=r.dataset.mode==='light'?'dark':'light';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+# Utility Beyond: Ventoy boot menu theme.
+# Matches the Field Guide: near-black ground, warm off-white ink, signal red, JetBrains Mono.
+# Positions are percentages (plus or minus pixels) so the layout holds at any resolution.
+# Fonts are loaded by the "fonts" list of the theme block in /ventoy/ventoy.json.
+
+desktop-color: "#0a0a0b"
+title-text: " "
+title-color: "#eceae6"
+message-font: "JetBrains Mono Regular 16"
+message-color: "#eceae6"
+message-bg-color: "#101012"
+
+terminal-box: "terminal_box_*.png"
+
+# Brand strip: project mark (100 px tall) and name. The menu frame starts 118 px below it.
++ image {
+  left = 6%
+  top = 4%
+  file = "brand.png"
+}
+
+# Corner ticks framing the menu, as on the Field Guide.
++ image {
+  left = 6%
+  top = 4%+118
+  file = "tick_tl.png"
+}
++ image {
+  left = 94%-30
+  top = 4%+118
+  file = "tick_tr.png"
+}
++ image {
+  left = 6%
+  top = 87%-30
+  file = "tick_bl.png"
+}
++ image {
+  left = 94%-30
+  top = 87%-30
+  file = "tick_br.png"
+}
+
++ image {
+  left = 6%+34
+  top = 4%+144
+  file = "heading.png"
+}
+
++ boot_menu {
+  left = 6%+34
+  top = 4%+230
+  width = 88%-68
+  height = 83%-260
+
+  item_font = "JetBrains Mono Regular 20"
+  item_color = "#eceae6"
+  item_height = 36
+  item_spacing = 2
+  item_padding = 14
+
+  selected_item_font = "JetBrains Mono Bold 20"
+  selected_item_color = "#0a0a0b"
+  selected_item_pixmap_style = "select_*.png"
+
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+
+  scrollbar = true
+  scrollbar_slice = "center"
+  scrollbar_left_pad = 0
+  scrollbar_right_pad = 0
+  scrollbar_width = 6
+  scrollbar_frame = "sb_frame_*.png"
+  scrollbar_thumb = "sb_thumb_*.png"
+}
+
+# Countdown, shown only when a menu timeout is set.
++ progress_bar {
+  id = "__timeout__"
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+
+  left = 94%-260
+  top = 4%+38
+  width = 260
+  height = 26
+
+  font = "JetBrains Mono Regular 16"
+  text_color = "#eceae6"
+  bar_style = "bar_*.png"
+  highlight_style = "barhl_*.png"
+}
+
+# Ventoy mode flags: each appears only while its mode is switched on.
++ hbox {
+  left = 6%
+  top = 87%+10
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_MEM_DISK@" font = "JetBrains Mono Regular 16" color = "#f01818" align = "left"}
+}
+
++ hbox {
+  left = 6%+200
+  top = 87%+10
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_ISO_RAW@" font = "JetBrains Mono Regular 16" color = "#f01818" align = "left"}
+}
+
++ hbox {
+  left = 6%+400
+  top = 87%+10
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_GRUB2_MODE@" font = "JetBrains Mono Regular 16" color = "#f01818" align = "left"}
+}
+
++ hbox {
+  left = 6%+600
+  top = 87%+10
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_WIMBOOT_MODE@" font = "JetBrains Mono Regular 16" color = "#f01818" align = "left"}
+}
+
++ hbox {
+  left = 6%+800
+  top = 87%+10
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_ISO_UEFI_DRV@" font = "JetBrains Mono Regular 16" color = "#f01818" align = "left"}
+}
+
+# Footer: hairline, then Ventoy's key hints.
++ image {
+  left = 6%
+  top = 92%-8
+  width = 88%
+  height = 1
+  file = "rule.png"
+}
+
++ hbox {
+  left = 6%
+  top = 92%
+  width = 10%
+  height = 25
+  + label {text = "@VTOY_HOTKEY_TIP@" font = "JetBrains Mono Regular 16" color = "#8f8c87" align = "left"}
+}

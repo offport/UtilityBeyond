@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242.03 44" role="img" aria-labelledby="t">
+<title id="t">Utility Beyond</title>
+<g transform="translate(-4 -10)">
+<defs><mask id="mb-lock-ink" maskUnits="userSpaceOnUse" x="0" y="6" width="96" height="52">
+<polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/>
+<rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/>
+<rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/>
+<path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/>
+<g transform="translate(96 0) scale(-1 1)">
+<polygon points="4.4,19.74 8.14,16 17.66,16 21.4,19.74 21.4,44.26 17.66,48 8.14,48 4.4,44.26" fill="#fff"/>
+<rect x="3.9" y="22.4" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="27.84" width="5.44" height="2.56" fill="#000"/>
+<rect x="3.9" y="33.28" width="5.44" height="2.56" fill="#000"/>
+<rect x="13.41" y="29.44" width="3.74" height="6.4" fill="#000"/>
+<rect x="20.4" y="28.5" width="11.76" height="7" fill="#8c8c8c"/>
+<path d="M26.78 30 V34" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="square"/>
+</g>
+<g transform="translate(48 32) scale(0.8) translate(-32 -32)">
+<path d="M37.82 10.27 A22.5 22.5 0 0 1 53.73 26.18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M53.73 37.82 A22.5 22.5 0 0 1 37.82 53.73" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M26.18 53.73 A22.5 22.5 0 0 1 10.27 37.82" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<path d="M10.27 26.18 A22.5 22.5 0 0 1 26.18 10.27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt"/>
+<circle cx="32" cy="32" r="11" fill="#fff"/>
+<circle cx="32" cy="32" r="6.5" fill="#000"/>
+</g>
+</mask></defs>
+<rect x="0" y="6" width="96" height="52" fill="currentColor" mask="url(#mb-lock-ink)"/>
+<rect x="13.41" y="29.44" width="3.74" height="6.4" fill="#f01818"/>
+<g transform="translate(48 32) scale(0.8) translate(-32 -32)">
+<circle cx="32" cy="32" r="3.2" fill="#f01818"/>
+</g>
+</g>
+<path d="M100 21.75 L100 4.75 L105.67 12.68 L111.33 4.75 L111.33 21.75 M116.15 4.75 L116.15 18.92 L118.98 21.75 L124.65 21.75 L127.48 18.92 L127.48 4.75 M132.3 4.75 L132.3 21.75 L143.63 21.75 M148.45 4.75 L159.78 4.75 M154.12 4.75 L154.12 21.75 M166.02 4.75 L174.52 4.75 M170.27 4.75 L170.27 21.75 M166.02 21.75 L174.52 21.75 M180.75 21.75 L180.75 4.75 L189.25 4.75 L192.08 7.58 L192.08 10.42 L189.25 13.25 L180.75 13.25 M189.25 13.25 L192.08 16.08 L192.08 18.92 L189.25 21.75 L180.75 21.75 M199.73 4.75 L205.4 4.75 L208.23 7.58 L208.23 18.92 L205.4 21.75 L199.73 21.75 L196.9 18.92 L196.9 7.58 L199.73 4.75 M215.88 4.75 L221.55 4.75 L224.38 7.58 L224.38 18.92 L221.55 21.75 L215.88 21.75 L213.05 18.92 L213.05 7.58 L215.88 4.75 M229.2 4.75 L240.53 4.75 M234.87 4.75 L234.87 21.75" fill="none" stroke="currentColor" stroke-width="2.96" stroke-linecap="square"/>
+<path d="M106.33 29.75 L100 29.75 L100 39.25 M100 34.5 L104.75 34.5 M109.82 29.75 L114.57 29.75 M112.19 29.75 L112.19 39.25 M109.82 39.25 L114.57 39.25 M124.38 29.75 L118.05 29.75 L118.05 39.25 L124.38 39.25 M118.05 34.5 L122.8 34.5 M127.08 29.75 L127.08 39.25 L133.41 39.25 M136.1 29.75 L140.85 29.75 L142.43 31.33 L142.43 37.67 L140.85 39.25 L136.1 39.25 L136.1 29.75 M149.08 29.75 L149.08 39.25 M155.42 29.75 L149.08 34.5 L155.42 39.25 M158.9 29.75 L163.65 29.75 M161.28 29.75 L161.28 39.25 M158.9 39.25 L163.65 39.25 M167.13 29.75 L173.47 29.75 M170.3 29.75 L170.3 39.25" fill="none" stroke="currentColor" stroke-width="2.22" stroke-linecap="square" stroke-opacity=".62"/>
+</svg>

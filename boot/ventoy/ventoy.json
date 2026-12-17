@@ -1,0 +1,149 @@
+{
+  "theme": {
+    "file": "/ventoy/theme/multiboot/theme.txt",
+    "gfxmode": "1920x1080,1600x900,1366x768,1280x720,1280x1024,1024x768,auto",
+    "display_mode": "GUI",
+    "ventoy_left": "6%",
+    "ventoy_top": "96%",
+    "ventoy_color": "#66635e",
+    "fonts": [
+      "/ventoy/theme/multiboot/jbmono-regular-20.pf2",
+      "/ventoy/theme/multiboot/jbmono-bold-20.pf2",
+      "/ventoy/theme/multiboot/jbmono-regular-16.pf2"
+    ]
+  },
+  "menu_alias": [
+    {
+      "image": "/blackarch-linux-slim-2023.05.01-x86_64.iso",
+      "alias": "BlackArch Linux Slim 2023.05 - Pentest Arsenal"
+    },
+    {
+      "image": "/caine14.0.iso",
+      "alias": "CAINE 14.0 - Forensics Live"
+    },
+    {
+      "image": "/clonezilla-live-3.3.5-7-amd64.iso",
+      "alias": "Clonezilla Live 3.3.5 - Disk Cloning"
+    },
+    {
+      "image": "/debian-live-13.8.0-amd64-gnome.iso",
+      "alias": "Debian 13.8 Live (GNOME)"
+    },
+    {
+      "image": "/Fedora-Workstation-Live-45-1.4.x86_64.iso",
+      "alias": "Fedora 45 Workstation Live"
+    },
+    {
+      "image": "/FD14LIVE.iso",
+      "alias": "FreeDOS 1.4 Live - Legacy BIOS boot only"
+    },
+    {
+      "image": "/gparted-live-1.8.1-6-amd64.iso",
+      "alias": "GParted Live 1.8.1 - Partition Editor"
+    },
+    {
+      "image": "/HBCD_PE_x64.iso",
+      "alias": "Hiren's BootCD PE - Windows Rescue"
+    },
+    {
+      "image": "/kali-linux-2026.3-live-amd64.iso",
+      "alias": "Kali Linux 2026.3 Live"
+    },
+    {
+      "image": "/Kaspersky_Rescue_Disk_2024.iso",
+      "alias": "Kaspersky Rescue Disk - Offline Malware Scan"
+    },
+    {
+      "image": "/Kon-Boot_2in1_3.9.img",
+      "alias": "Kon-Boot 3.9 - Login Bypass (Secure Boot off)"
+    },
+    {
+      "image": "/linuxmint-22.3-cinnamon-64bit.iso",
+      "alias": "Linux Mint 22.3 Cinnamon"
+    },
+    {
+      "image": "/memtest86plus-9.10-x86_64.iso",
+      "alias": "Memtest86+ 9.10 - RAM Test"
+    },
+    {
+      "image": "/openmediavault_8.3.1-amd64.iso",
+      "alias": "OpenMediaVault 8.3.1 - NAS Installer"
+    },
+    {
+      "image": "/OPNsense-26.7-dvd-amd64.iso",
+      "alias": "OPNsense 26.7 - Firewall Installer"
+    },
+    {
+      "image": "/Parrot-security-7.5_amd64.iso",
+      "alias": "Parrot Security 7.5"
+    },
+    {
+      "image": "/proxmox-ve_9.3-1.iso",
+      "alias": "Proxmox VE 9.3 - Hypervisor Installer"
+    },
+    {
+      "image": "/Qubes-R4.3.2-x86_64.iso",
+      "alias": "Qubes OS 4.3.2"
+    },
+    {
+      "image": "/rescuezilla-2.6.2-64bit.noble.iso",
+      "alias": "Rescuezilla 2.6.2 - Disk Imaging (GUI)"
+    },
+    {
+      "image": "/securityonion-2.4.211-20260407.iso",
+      "alias": "Security Onion 2.4.211"
+    },
+    {
+      "image": "/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso",
+      "alias": "ShredOS 0.43.1 - Secure Disk Wipe (erases drives)"
+    },
+    {
+      "image": "/systemrescue-13.03-amd64.iso",
+      "alias": "SystemRescue 13.03 - Rescue Toolkit"
+    },
+    {
+      "image": "/tails-amd64-7.19.iso",
+      "alias": "Tails 7.19 - Private, Tor only"
+    },
+    {
+      "image": "/TrueNAS-27.0.0.iso",
+      "alias": "TrueNAS 27.0 - NAS Installer"
+    },
+    {
+      "image": "/tsurugi_linux_26.03.iso",
+      "alias": "Tsurugi Linux 26.03 - Forensics (DFIR)"
+    },
+    {
+      "image": "/ubuntu-26.10-desktop-amd64.iso",
+      "alias": "Ubuntu 26.10 Desktop"
+    },
+    {
+      "image": "/ubuntu-26.10-live-server-amd64.iso",
+      "alias": "Ubuntu 26.10 Server"
+    },
+    {
+      "image": "/Win10_22H2_English_x64.iso",
+      "alias": "Windows 10 22H2"
+    },
+    {
+      "image": "/26300.9457.260913-1737.26h2_ge_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso",
+      "alias": "Windows 11 26H2 Enterprise (Evaluation)"
+    },
+    {
+      "image": "/Windows_Server_2016_eval_x64.iso",
+      "alias": "Windows Server 2016 (Evaluation)"
+    },
+    {
+      "image": "/Windows_Server_2019_eval_x64.iso",
+      "alias": "Windows Server 2019 (Evaluation)"
+    },
+    {
+      "image": "/Windows_Server_2022_eval_x64.iso",
+      "alias": "Windows Server 2022 (Evaluation)"
+    },
+    {
+      "image": "/Windows_Server_2025_eval_x64.iso",
+      "alias": "Windows Server 2025 (Evaluation)"
+    }
+  ]
+}

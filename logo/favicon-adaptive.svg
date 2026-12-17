@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.5 4.5 55 55" role="img" aria-labelledby="t">
+<title id="t">Utility Beyond: favicon (theme-adaptive)</title>
+<style>svg{color:#0a0a0b}@media (prefers-color-scheme:dark){svg{color:#eceae6}}</style>
+<g fill="none" stroke="currentColor" stroke-width="10"><path d="M37.69 10.75 A22 22 0 0 1 53.25 26.31"/><path d="M53.25 37.69 A22 22 0 0 1 37.69 53.25"/><path d="M26.31 53.25 A22 22 0 0 1 10.75 37.69"/><path d="M10.75 26.31 A22 22 0 0 1 26.31 10.75"/></g>
+<path fill="currentColor" fill-rule="evenodd" d="M21 32a11 11 0 1 0 22 0a11 11 0 1 0-22 0zM25.2 32a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0-13.6 0z"/>
+<circle cx="32" cy="32" r="4.2" fill="#f01818"/>
+</svg>
