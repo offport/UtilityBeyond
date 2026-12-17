@@ -1,0 +1,145 @@
+PROMPT: BUILD A UTILITY BEYOND DRIVE FROM SCRATCH
+=================================================
+How to use: clone the Utility Beyond repository onto a Windows PC, plug in
+the USB drive you want to turn into the kit, open an AI agent that can run
+PowerShell on that PC inside the cloned folder, and paste everything below
+the line.
+
+---------------------------------------------------------------------------
+
+I want you to build a Utility Beyond drive: one USB drive that boots many
+operating systems and rescue environments through Ventoy, carries a set of
+portable tools, and holds an offline guide to all of it. The folder you are
+working in is the project repository. It holds the docs, the boot menu theme
+and the scripts, but no images and no tools: you download every one of those
+from its publisher. Take your time and be careful. This becomes my rescue
+kit, so a wrong or tampered file is worse than a missing one.
+
+READ FIRST
+----------
+Read these files in the repository before you do anything:
+
+  README.md               What the project is and the build steps.
+  docs\INVENTORY.md       Every bootable and tool the reference drive
+                          carries, with what each is for and its size.
+  docs\UPDATE-PROMPT.txt  The publisher and the verification method for
+                          every item. Treat it as the download manifest.
+  boot\ventoy\ventoy.json The boot menu names and theme settings.
+  scripts\                The scripts used for the reference drive. They
+                          show the method. Their paths, drive letters and
+                          version numbers are out of date: do not run them
+                          unchanged.
+
+ASK ME BEFORE YOU START
+-----------------------
+Ask me these questions in one go and wait for my answers:
+
+  1. Which disk is the target? List the attached disks with model, size and
+     bus type, and have me pick one by number. Never guess.
+  2. Do I confirm that everything on that disk may be erased?
+  3. Do I want the full set of images in the inventory, or a smaller set?
+     If the disk is too small for the full set, say so and propose a set
+     that fits, keeping the rescue tools first.
+  4. Where on the PC may you keep downloads and scratch files? Tell me how
+     much free space the chosen set needs before you start.
+  5. Do I own a Kon-Boot installer? It is a commercial tool. If I do not,
+     leave it out.
+
+RULES
+-----
+  - Find drives by volume label, never by letter. Before every write,
+    format or delete, check again that the target is the disk I picked.
+  - Never touch any other disk. The PC's own disks are off limits.
+  - Do not use any web address from memory. Find each publisher's official
+    site yourself, confirm it is the real one, and download only from there
+    or from a mirror that the publisher links to.
+  - Get the newest stable release of each item, not the version numbers
+    written in the docs.
+  - Verify every download before it goes on the drive. For images, compare
+    the SHA-256 with the value the publisher states, taken from the
+    publisher's site and not from the same mirror as the file. For Windows
+    tools, check the code signature and that the signer is the publisher.
+    If the publisher gives neither, tell me and let me decide.
+  - If a check fails, delete the file, try once more from the official
+    source, and if it fails again leave it out and report it.
+  - Tools must be folders that run as they are. No installers and no
+    self-extracting archives. Tools that antivirus programs flag (network
+    scanners, password crackers) stay as sealed archives.
+  - Keep a master copy of every image on the PC in the folder I named.
+  - Put nothing on the drive that I did not ask for, and upload nothing.
+  - Ask before any step that needs administrator rights or erases data.
+
+STEP 1: VENTOY
+--------------
+Download the current Ventoy release for Windows and verify it. Install it on
+the target disk with the GPT partition style, reserving space at the end of
+the disk for the extra volumes (everything except about 150 GB; scale this
+down on a smaller disk). This erases the disk: confirm with me first, and
+show me the disk number, model and size in that confirmation.
+
+STEP 2: VOLUMES
+---------------
+Ventoy makes two partitions. Leave its small boot partition alone. Label its
+data partition UB-BOOT. In the reserved space create two exFAT volumes:
+UB-TOOLS (about 40 GB) and UB-FILES (the rest). On UB-TOOLS create the
+folders \Tools, \RemoteAccess and \Docs.
+
+STEP 3: BOOTABLE IMAGES
+-----------------------
+For each image in the set we agreed: find the publisher, download the
+current image, verify it, keep the master copy, and copy it to the root of
+UB-BOOT. After copying, compare the size on the drive with the master copy.
+Windows images come from Microsoft only. Windows Server images are the free
+evaluation editions. Skip anything that has been discontinued and tell me
+what replaced it, if anything did.
+
+If I have a Kon-Boot installer, build the bootable image with the scripts in
+scripts\konboot after adjusting their paths. Otherwise leave it out.
+
+STEP 4: TOOLS
+-------------
+For each tool in the inventory: download the portable build from the
+publisher, verify the signature, and put it in its own folder under \Tools
+or \RemoteAccess as the inventory shows. Start each tool once where that is
+safe, to confirm it runs from the drive, then close it.
+
+STEP 5: BOOT MENU THEME
+-----------------------
+Copy boot\ventoy from the repository to \ventoy on UB-BOOT. The theme needs
+three bitmap fonts that are not in the repository. Download the JetBrains
+Mono font from its publisher, then generate the fonts with
+theme-kit\gen_pf2.py using the three commands given in README.md, and copy
+them into the theme folder on the drive. Then edit \ventoy\ventoy.json on
+the drive so there is exactly one menu name per image, matched to the exact
+file name, with the current version in the name. Plain ASCII only. Remove
+the entries for images that are not on the drive.
+
+STEP 6: DOCS
+------------
+Copy the docs to the drive as README.md describes. Then make them true: the
+two HTML pages keep their data in arrays inside the file (named in
+README.md), and docs\INVENTORY.md lists the same items. Update names,
+versions, file names, sizes and counts to match what is really on the drive,
+and remove the entries for anything you left out. After editing, open both
+pages and confirm they load without errors and that every task in the Field
+Guide points to an item that exists.
+
+STEP 7: CHECK
+-------------
+List what is on the drive and compare it with the docs: every image has a
+menu name, every doc entry has a file, nothing is on the drive that the docs
+do not mention. Then ask me to do one test boot in UEFI mode. If the menu
+comes up as plain text, the theme did not load: check the paths in
+ventoy.json and the three fonts, and tell me what you found.
+
+STEP 8: REPORT
+--------------
+Give me a short report:
+
+  - What is on the drive: images and tools with their versions.
+  - How each one was verified, and anything that could not be verified.
+  - What you left out and why.
+  - Space used and free on each volume.
+  - Anything I should do by hand.
+
+Do not say the drive is finished until the test boot has worked.

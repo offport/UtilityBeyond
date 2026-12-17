@@ -47,6 +47,7 @@ The full list with descriptions, best uses and sizes is in [docs/INVENTORY.md](d
 | `docs/USB-Toolkit.html` | The inventory page. Tables render from the `META`, `BOOT`, `TOOLS` and `REMOTE` arrays. |
 | `docs/Remote-Access-Guide.html` | Comparison of the remote access tools. |
 | `docs/INVENTORY.md` | The drive's own README: layout and every item. |
+| `docs/BUILD-PROMPT.txt` | A prompt for an AI agent that builds the drive from scratch: it asks which disk to use, downloads and verifies everything from the publishers, and installs the theme and docs. |
 | `docs/UPDATE-PROMPT.txt` | A prompt for an AI agent that updates the whole drive. It lists the official source and the check for every item, so it doubles as the download manifest. |
 | `boot/ventoy/ventoy.json` | Boot menu names (one alias per image) and the theme settings. |
 | `boot/ventoy/theme/multiboot/` | The theme: `theme.txt` and its PNG pieces. The three `.pf2` fonts are not stored here; you generate them (step 5). |
@@ -55,6 +56,8 @@ The full list with descriptions, best uses and sizes is in [docs/INVENTORY.md](d
 | `logo/` | The project mark and favicons as SVG. |
 
 ## Build your own
+
+The quick way: clone this repository, plug in the drive, open an AI agent that can run PowerShell in the cloned folder, and paste [docs/BUILD-PROMPT.txt](docs/BUILD-PROMPT.txt). It asks before it erases anything. The steps below are the same build done by hand.
 
 You need a Windows PC, a USB drive (the layout below assumes 1 TB; anything from 256 GB works with fewer images), Python 3 with Pillow, and Node.js if you want to redraw the artwork.
 
